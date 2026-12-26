@@ -2,7 +2,7 @@ services:
   deepscout:
     build: .
     ports:
-      - "127.0.0.1:18312:8312"
+      - "127.0.0.1:${HOST_PORT:-18312}:8312"
     environment:
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}

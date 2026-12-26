@@ -1,0 +1,7 @@
+*
+!/*.py
+!/*.html
+!/*.js
+!/requirements.txt
+!/results.json
+/test_*.py
