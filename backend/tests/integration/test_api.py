@@ -48,3 +48,9 @@ class HttpTests(unittest.TestCase):
             self.assertEqual(self.frames(url + "/next", {"revision": "old"})[-1]["stage"], "错误")
             step = self.frames(url + "/next", {"revision": job["revision"]})[-1]["result"]
             self.assertNotEqual(step["revision"], job["revision"])
+            # A second tab retries the same request after the first one succeeded.
+            replay = self.frames(url + "/next", {"revision": job["revision"]})
+            self.assertEqual(replay[-1]["stage"], "错误")
+            checkpoint = self.client.get(url).json()
+            self.assertEqual(checkpoint["revision"], step["revision"])
+            self.assertEqual(checkpoint["next"], step["next"])
